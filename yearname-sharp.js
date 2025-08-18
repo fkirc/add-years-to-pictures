@@ -24,6 +24,7 @@ async function addTextToImage(inputPath, outputPath, text) {
         return;
     }
     try {
+        console.log("Processing: " + inputPath);
 
         const image = await sharp(inputPath);
         const metadata = await image.metadata();
