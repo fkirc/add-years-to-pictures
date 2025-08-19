@@ -37,11 +37,13 @@ async function addTextToImage(inputPath, outputPath, text) {
         const width = metadata.width;
         const height = metadata.height;
 
+        const strokeWidth = metadata.width < 500 ? 2 : 5;
+
         // Create an SVG with the text
         const svgText = `
     <svg width="${width}" height="${height}">
       <style>
-      .title { fill: white; font-size: ${fontSize}px; font-weight: bold; }
+      .title { fill: white; font-size: ${fontSize}px; font-weight: bold; stroke-width: ${strokeWidth}px; stroke: black; }
       </style>
       <text x="0%" y="10%" text-anchor="start" class="title">${text}</text>
     </svg>`;
